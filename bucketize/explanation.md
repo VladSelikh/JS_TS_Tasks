@@ -261,7 +261,7 @@ function bucketize(arr) {
 
   // result = [[], [6, 7], [4], [], [1], [], [], [], []] после окончания forEach()
 
-  const answer = result.map((element) => (element.length ? element : null));
+  const answer = result.map((element) => element.length ? element : null);
   // answer = [null, [6, 7], [4], null, [1], null, null, null, null]
 
   return answer; // <- это и есть наш ответ
@@ -302,7 +302,7 @@ function bucketize(arr) {
 
   // result = [[], [6, 7], [4], [], [1], [], [], [], []] после окончания forEach()
 
-  const answer = result.map((element) => (element.length ? element : null));
+  const answer = result.map((element) => element.length ? element : null);
   // answer = [null, [6, 7], [4], null, [1], null, null, null, null]
 
   return answer; // <- ответ
@@ -350,7 +350,7 @@ function bucketize(arr) {
 
   // result = [[], [6, 7], [4], [], [1], [], [], [], []] после окончания forEach()
 
-  const answer = result.map((element) => (element.length ? element : null));
+  const answer = result.map((element) => element.length ? element : null);
   // answer = [null, [6, 7], [4], null, [1], null, null, null, null]
 
   return answer; // <- ответ
@@ -360,13 +360,13 @@ function bucketize(arr) {
 И ещё нужно не забывать, что по условию в маленьких массивах числа обязательно должны быть отсортированы от малого к большому. Сейчас они отсортированы, но это просто нам повезло:) Поэтому, когда мы в мапе подменяем или на сам маленький массив, или на `null`, нужно убедиться, что сам маленький массив отсортирован:
 
 ```javascript
-const answer = result.map((element) => (element.length ? element : null));
+const answer = result.map((element) => element.length ? element : null);
 ```
 
 `element` - это наш маленький массив, который нужно отсортировать. Для этого уже есть `sort()`. Передаём ему `(a, b) => a - b`, чтобы числа сортировались именно по числовому значению, а не как строки:
 
 ```javascript
-const answer = result.map((element) => (element.length ? element.sort((a, b) => a - b) : null));
+const answer = result.map((element) => element.length ? element.sort((a, b) => a - b) : null);
 ```
 
 И итог:
@@ -387,7 +387,7 @@ function bucketize(arr) {
 
   // result = [[], [6, 7], [4], [], [1], [], [], [], []] после окончания forEach()
 
-  const answer = result.map((element) => (element.length ? element.sort((a, b) => a - b) : null));
+  const answer = result.map((element) => element.length ? element.sort((a, b) => a - b) : null);
   // answer = [null, [6, 7], [4], null, [1], null, null, null, null]
 
   return answer; // <- ответ
@@ -408,7 +408,7 @@ function bucketize(arr) {
       result[repetitions].push(el);
     });
 
-  return result.map((element) => (element.length ? element.sort((a, b) => a - b) : null));
+  return result.map((element) => element.length ? element.sort((a, b) => a - b) : null);
 }
 ```
 
